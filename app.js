@@ -702,6 +702,11 @@ function renderTimeline() {
       <h3>${escapeXML(item.title)}</h3>
       <p>${escapeXML(item.desc)}</p>
       <span class="timeline-tag">${escapeXML(item.tag)}</span>
+      ${(item.workIds || []).length ? `<div class="timeline-links">${item.workIds.map((id) => {
+        const linked = workById.get(id);
+        if (!linked) return "";
+        return `<button class="timeline-link" type="button" data-open-work="${escapeXML(id)}" aria-label="打开《${escapeXML(linked.title)}》作品详情">《${escapeXML(linked.title)}》<span aria-hidden="true">↗</span></button>`;
+      }).join("")}</div>` : ""}
     </div>
   </article>`).join("");
 }
@@ -931,6 +936,21 @@ function progressControlMarkup(work) {
   </div>`;
 }
 
+function locationsMarkup(work) {
+  const spots = (typeof WORK_LOCATIONS !== "undefined" && WORK_LOCATIONS[work.id]) || [];
+  if (!spots.length) return "";
+  return `<section class="modal-section">
+    <p class="modal-section__eyebrow">Locations / 取景地</p>
+    <p class="related-note">原型取景地整理自公开巡礼资料，非官方认定；点击可在地图中查看。</p>
+    <ul class="location-list">
+      ${spots.map((spot) => `<li><a class="location-item" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.query)}" target="_blank" rel="noopener noreferrer">
+        <span class="location-item__head"><span class="location-item__name">${escapeXML(spot.name)}</span><span class="location-item__area">${escapeXML(spot.area)}</span><span class="location-item__arrow" aria-hidden="true">↗</span></span>
+        <span class="location-item__note">${escapeXML(spot.note)}</span>
+      </a></li>`).join("")}
+    </ul>
+  </section>`;
+}
+
 function modalHTML(work) {
   const index = works.indexOf(work) + 1;
   const characterItems = work.characters.map((character) => `<button class="modal-char" type="button" data-character-id="${character.id}" aria-label="查看${escapeXML(character.cn)}的角色介绍">
@@ -972,6 +992,8 @@ function modalHTML(work) {
       <p class="modal-section__eyebrow">Characters / 主要人物</p>
       <div class="modal-characters">${characterItems}</div>
     </section>
+
+    ${locationsMarkup(work)}
 
     ${sameSeriesMarkup(work)}
 
@@ -1533,6 +1555,87 @@ $("#randomWork")?.addEventListener("click", (event) => {
   lastRandomWorkId = pick.id;
   openModal(pick.id, event.currentTarget);
 });
+
+/* ---------- 动画纪念日：只在首播／上映周年当天出现 ---------- */
+const anniversaryNote = $("#anniversaryNote");
+const anniversaryDate = $("#anniversaryDate");
+const anniversaryTitle = $("#anniversaryTitle");
+const anniversaryText = $("#anniversaryText");
+const anniversaryDesc = $("#anniversaryDesc");
+const anniversaryOpen = $("#anniversaryOpen");
+const anniversaryPager = $("#anniversaryPager");
+const anniversaryIndex = $("#anniversaryIndex");
+const ANNIVERSARY_DISMISS_KEY = "kyoani-anniversary-dismissed";
+let anniversaryEntries = [];
+let anniversaryCursor = 0;
+
+function anniversaryDateFor(work) {
+  const value = work.broadcastStart || work.releaseDate || "";
+  const match = value.match(/^(\d{4})年(\d{1,2})月(\d{1,2})日/) || value.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (!match) return null;
+  return { year: Number(match[1]), month: Number(match[2]), day: Number(match[3]) };
+}
+
+function anniversaryVerb(work) {
+  if (work.type === "movie") return "上映";
+  if (work.type === "tv") return "首播";
+  return "公开";
+}
+
+function renderAnniversaryEntry() {
+  const entry = anniversaryEntries[anniversaryCursor];
+  if (!entry) return;
+  const { work, date, years } = entry;
+  const verb = anniversaryVerb(work);
+  anniversaryDate.textContent = `${date.month} 月 ${date.day} 日 · ${verb}纪念日`;
+  anniversaryTitle.textContent = `《${work.title}》`;
+  anniversaryText.textContent = `${date.year} 年的今天，它第一次与观众见面。到今天，已经 ${years} 年了。`;
+  anniversaryDesc.textContent = work.short;
+  anniversaryOpen.dataset.openWork = work.id;
+  anniversaryOpen.setAttribute("aria-label", `打开《${work.title}》作品详情`);
+  anniversaryIndex.textContent = `${String(anniversaryCursor + 1).padStart(2, "0")} / ${String(anniversaryEntries.length).padStart(2, "0")}`;
+  anniversaryPager.hidden = anniversaryEntries.length <= 1;
+}
+
+function initAnniversaryNote() {
+  if (!anniversaryNote) return;
+  const today = new Date();
+  const dateKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  try {
+    if (window.localStorage.getItem(ANNIVERSARY_DISMISS_KEY) === dateKey) return;
+  } catch { /* 本地存储不可用时仍正常展示 */ }
+
+  anniversaryEntries = works.map((work) => {
+    const date = anniversaryDateFor(work);
+    if (!date || date.month !== today.getMonth() + 1 || date.day !== today.getDate()) return null;
+    const years = today.getFullYear() - date.year;
+    return years > 0 ? { work, date, years } : null;
+  }).filter(Boolean).sort((a, b) => b.years - a.years || a.work.title.localeCompare(b.work.title, "zh-CN"));
+  if (!anniversaryEntries.length) return;
+
+  renderAnniversaryEntry();
+  window.setTimeout(() => {
+    anniversaryNote.hidden = false;
+    requestAnimationFrame(() => anniversaryNote.classList.add("is-visible"));
+  }, isReduced() ? 0 : 1400);
+}
+
+$("#anniversaryClose")?.addEventListener("click", () => {
+  const today = new Date();
+  const dateKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  try { window.localStorage.setItem(ANNIVERSARY_DISMISS_KEY, dateKey); } catch { /* 无需阻断关闭 */ }
+  anniversaryNote.classList.remove("is-visible");
+  window.setTimeout(() => { anniversaryNote.hidden = true; }, isReduced() ? 0 : 240);
+});
+$("#anniversaryPrev")?.addEventListener("click", () => {
+  anniversaryCursor = (anniversaryCursor - 1 + anniversaryEntries.length) % anniversaryEntries.length;
+  renderAnniversaryEntry();
+});
+$("#anniversaryNext")?.addEventListener("click", () => {
+  anniversaryCursor = (anniversaryCursor + 1) % anniversaryEntries.length;
+  renderAnniversaryEntry();
+});
+initAnniversaryNote();
 
 /* ---------- 移动端菜单 ---------- */
 function openMenu() {

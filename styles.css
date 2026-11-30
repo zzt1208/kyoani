@@ -703,7 +703,7 @@
       overflow: hidden;
       color: var(--ink);
       background:
-        linear-gradient(145deg, rgba(255, 255, 255, 0.58), rgba(255, 252, 245, 0.28) 58%, rgba(255, 255, 255, 0.2)),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.66), rgba(255, 252, 245, 0.42) 58%, rgba(255, 255, 255, 0.34)),
         var(--glass-bg);
       background-clip: padding-box;
       -webkit-backdrop-filter: blur(22px) saturate(145%);
@@ -774,7 +774,7 @@
     }
     .hero-card__text {
       margin-top: 12px;
-      color: var(--ink-soft);
+      color: var(--ink);
       font-size: 0.77rem;
       line-height: 1.85;
       letter-spacing: 0.025em;
@@ -803,7 +803,7 @@
       margin-top: 16px;
       padding-top: 12px;
       border-top: 1px solid rgba(38, 53, 65, 0.14);
-      color: var(--ink-faint);
+      color: var(--ink-soft);
       font-size: 0.61rem;
       letter-spacing: 0.09em;
     }
@@ -5016,4 +5016,215 @@
     @media (max-width: 660px) {
       .modal-progress__hint { width: 100%; margin-left: 0; }
       .progress-badge { top: 10px; right: 11px; font-size: 0.54rem; }
+    }
+
+
+    /* ========== 年表联动 + 取景地 ========== */
+    .timeline-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: 12px;
+    }
+    .timeline-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 0 2px;
+      border: 0;
+      border-bottom: 1px solid rgba(185, 119, 120, 0.35);
+      color: var(--sakura-deep);
+      background: transparent;
+      font-size: 0.68rem;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: color 0.22s var(--ease), border-color 0.22s var(--ease);
+    }
+    .timeline-link:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .location-list { margin-top: 14px; }
+    .location-list li + li { border-top: 1px solid var(--line); }
+    .location-item {
+      display: block;
+      padding: 12px 2px;
+      color: inherit;
+      text-decoration: none;
+      transition: background 0.22s var(--ease);
+    }
+    .location-item:hover .location-item__name { color: var(--sakura-deep); }
+    .location-item__head {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+    }
+    .location-item__name {
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.22s var(--ease);
+    }
+    .location-item__area {
+      color: var(--ink-faint);
+      font-size: 0.64rem;
+      letter-spacing: 0.04em;
+    }
+    .location-item__arrow {
+      margin-left: auto;
+      color: var(--ink-faint);
+      font-size: 0.72rem;
+    }
+    .location-item__note {
+      display: block;
+      margin-top: 4px;
+      color: var(--ink-soft);
+      font-size: 0.7rem;
+      line-height: 1.8;
+    }
+
+
+    /* ========== 动画纪念日：周年当天的小纸条 ========== */
+    .anniversary-note {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      z-index: 45;
+      width: min(340px, calc(100vw - 40px));
+      padding: 24px 24px 18px;
+      border: 1px solid rgba(182, 149, 98, 0.28);
+      border-radius: 14px;
+      color: var(--ink);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.68), rgba(255, 252, 245, 0.24)),
+        var(--cream-soft);
+      box-shadow: 0 18px 55px rgba(38, 53, 65, 0.17);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.42s var(--ease), transform 0.42s var(--ease);
+    }
+    .anniversary-note::before {
+      content: "";
+      position: absolute;
+      top: 24px;
+      bottom: 24px;
+      left: 0;
+      width: 2px;
+      background: var(--gold-soft);
+    }
+    .anniversary-note.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .anniversary-note__close {
+      position: absolute;
+      top: 11px;
+      right: 11px;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      color: var(--ink-faint);
+      background: transparent;
+      cursor: pointer;
+      transition: color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .anniversary-note__close:hover { color: var(--ink); background: rgba(38, 53, 65, 0.06); }
+    .anniversary-note__close svg { width: 15px; height: 15px; }
+    .anniversary-note__kicker {
+      color: var(--gold);
+      font-family: var(--font-latin);
+      font-size: 0.61rem;
+      letter-spacing: 0.17em;
+    }
+    .anniversary-note__date {
+      margin-top: 8px;
+      color: var(--ink-faint);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+    }
+    .anniversary-note__title {
+      margin-top: 12px;
+      padding-right: 8px;
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 500;
+      line-height: 1.55;
+      letter-spacing: -0.015em;
+    }
+    .anniversary-note__text {
+      margin-top: 9px;
+      color: var(--ink-soft);
+      font-size: 0.74rem;
+      line-height: 1.85;
+    }
+    .anniversary-note__desc {
+      margin-top: 8px;
+      color: var(--ink-faint);
+      font-size: 0.66rem;
+      line-height: 1.8;
+    }
+    .anniversary-note__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 17px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+    }
+    .anniversary-note__open {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 0 2px;
+      border: 0;
+      border-bottom: 1px solid rgba(185, 119, 120, 0.35);
+      color: var(--sakura-deep);
+      background: transparent;
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .anniversary-note__open:hover { color: var(--ink); border-color: var(--ink); }
+    .anniversary-note__pager {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink-faint);
+      font-family: var(--font-latin);
+      font-size: 0.65rem;
+    }
+    .anniversary-note__pager button {
+      display: grid;
+      place-items: center;
+      width: 25px;
+      height: 25px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--ink-soft);
+      background: transparent;
+      cursor: pointer;
+      transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .anniversary-note__pager button:hover { color: var(--ink); border-color: var(--ink-soft); }
+    @media (max-width: 660px) {
+      .anniversary-note {
+        right: 16px;
+        bottom: 16px;
+        left: 16px;
+        width: auto;
+        padding: 20px 20px 16px;
+      }
+      .anniversary-note__title { font-size: 1.1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .anniversary-note { opacity: 1; transform: none; }
     }

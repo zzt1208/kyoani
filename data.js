@@ -22,107 +22,175 @@ const timelineData = [
   "kind": "TV ANIMATION",
   "title": "《凉宫春日的忧郁》",
   "desc": "《凉宫春日的忧郁》播出。非线性的播出顺序和校园科幻设定，让京都动画进入更多观众的视野。",
-  "tag": "HARUHI SUZUMIYA"
+  "tag": "HARUHI SUZUMIYA",
+  "workIds": ["haruhiM"]
  },
  {
   "year": "2008",
   "kind": "TV ANIMATION",
   "title": "《CLANNAD ～AFTER STORY～》",
   "desc": "《CLANNAD ～AFTER STORY～》播出，故事从校园转向家庭与离别。",
-  "tag": "CLANNAD / AFTER STORY"
+  "tag": "CLANNAD / AFTER STORY",
+  "workIds": ["clannadAS"]
  },
  {
   "year": "2009",
   "kind": "TV ANIMATION",
   "title": "《轻音少女》",
   "desc": "《轻音少女》播出，以轻音部的社团日常成为当年的话题作品。",
-  "tag": "K-ON!"
+  "tag": "K-ON!",
+  "workIds": ["k-on"]
  },
  {
   "year": "2010",
   "kind": "THEATRICAL FILM",
   "title": "《凉宫春日的消失》",
   "desc": "《凉宫春日的消失》上映，以长门有希为中心，把系列带向更安静的冬日故事。",
-  "tag": "THE DISAPPEARANCE"
+  "tag": "THE DISAPPEARANCE",
+  "workIds": ["haruhiDMovie"]
  },
  {
   "year": "2011",
   "kind": "TV / THEATRICAL FILM",
   "title": "《日常》与《轻音少女 剧场版》",
   "desc": "《日常》与《轻音少女 剧场版》同年推出：前者是夸张短段喜剧，后者是毕业旅行。",
-  "tag": "NICHIJOU / K-ON!"
+  "tag": "NICHIJOU / K-ON!",
+  "workIds": ["nichijou", "k-onMovie"]
  },
  {
   "year": "2012",
   "kind": "TV ANIMATION",
   "title": "《冰菓》",
   "desc": "《冰菓》播出，以古典部和日常谜题为中心，呈现京都动画克制的演出风格。",
-  "tag": "HYOUKA"
+  "tag": "HYOUKA",
+  "workIds": ["hyouka"]
  },
  {
   "year": "2013",
   "kind": "TV ANIMATION",
   "title": "《Free!》",
   "desc": "《Free!》播出，以游泳部为题材，水与身体的作画成为作品标志。",
-  "tag": "FREE!"
+  "tag": "FREE!",
+  "workIds": ["free"]
  },
  {
   "year": "2014",
   "kind": "THEATRICAL FILM",
   "title": "《玉子爱情故事》",
   "desc": "《玉子爱情故事》上映，延续商店街人物，并把玉子与饼藏的关系推到台前。",
-  "tag": "TAMAKO LOVE STORY"
+  "tag": "TAMAKO LOVE STORY",
+  "workIds": ["tamakoMovie"]
  },
  {
   "year": "2015",
   "kind": "TV ANIMATION",
   "title": "《吹响！上低音号》",
   "desc": "《吹响！上低音号》播出，以宇治为舞台，写北宇治高中吹奏乐部的比赛与社团关系。",
-  "tag": "SOUND! EUPHONIUM"
+  "tag": "SOUND! EUPHONIUM",
+  "workIds": ["euphonium"]
  },
  {
   "year": "2016",
   "kind": "THEATRICAL FILM",
   "title": "《声之形》",
   "desc": "《声之形》上映，改编自大今良时漫画，围绕听觉障碍、霸凌与沟通展开。",
-  "tag": "A SILENT VOICE"
+  "tag": "A SILENT VOICE",
+  "workIds": ["koeM"]
  },
  {
   "year": "2017",
   "kind": "TV ANIMATION",
   "title": "《小林家的龙女仆》",
   "desc": "《小林家的龙女仆》播出，把异世界龙放进公寓日常。",
-  "tag": "DRAGON MAID"
+  "tag": "DRAGON MAID",
+  "workIds": ["maidragon"]
  },
  {
   "year": "2018",
   "kind": "THEATRICAL FILM / TV",
   "title": "《紫罗兰永恒花园》与《利兹与青鸟》",
   "desc": "《紫罗兰永恒花园》与《利兹与青鸟》同年推出：前者是代笔人的单元故事，后者是吹奏乐部两名少女的关系。",
-  "tag": "VIOLET / LIZ"
+  "tag": "VIOLET / LIZ",
+  "workIds": ["VioletEvergarden", "liz"]
  },
  {
   "year": "2020",
   "kind": "THEATRICAL FILM",
   "title": "《剧场版 紫罗兰永恒花园》",
   "desc": "《剧场版 紫罗兰永恒花园》上映，为 TV 版的故事收尾。",
-  "tag": "VIOLET EVERGARDEN"
+  "tag": "VIOLET EVERGARDEN",
+  "workIds": ["violetM"]
  },
  {
   "year": "2024",
   "kind": "TV ANIMATION",
   "title": "《吹响！上低音号 第三季》",
   "desc": "久美子升上三年级并成为部长，北宇治吹奏乐部迎来最后一年。",
-  "tag": "SOUND! EUPHONIUM 3"
+  "tag": "SOUND! EUPHONIUM 3",
+  "workIds": ["eupho06"]
  },
  {
   "year": "2025",
   "kind": "TV / THEATRICAL FILM",
   "title": "《小城日常》与《小林家的龙女仆 怕寂寞的龙》",
   "desc": "《小城日常》把 CITY 的居民群像搬上电视；《小林家的龙女仆 怕寂寞的龙》则把康娜与父亲的故事带到影院。",
-  "tag": "CITY / DRAGON MAID"
+  "tag": "CITY / DRAGON MAID",
+  "workIds": ["city", "maidragon03"]
  }
 ]
 
 /* Curated franchise groups and recommended watch order. */
 const SERIES = [{"id":"tsurune","title":"弦音","jp":"ツルネ","summary":"鸣宫凑因母亲去世离开弓道，高中后在风舞高中重新拉弓。故事围绕他、静弥和弓道部同伴展开。","note":"TV 第一季 → 剧场版 起始的一箭 → 第二季 连结的一射。剧场版带有总集篇性质，但包含重要新内容。","entries":[{"workId":"tsurune"},{"workId":"tsurune02"},{"workId":"tsurune03"}]},{"id":"violet","title":"紫罗兰永恒花园","jp":"ヴァイオレット・エヴァーガーデン","summary":"薇尔莉特在战后成为自动手记人偶，替人写信，也慢慢理解自己过去收到的那些话。","note":"TV → 外传 → 剧场版。外传可以独立观看，但放在 TV 之后更完整。","entries":[{"workId":"VioletEvergarden"},{"workId":"violetG"},{"workId":"violetM"}]},{"id":"maidragon","title":"小林家的龙女仆","jp":"小林さんちのメイドラゴン","summary":"程序员小林酒后把龙托尔带回家，从此开始人与龙同居的日常。","note":"第一季 → 第二季 → 剧场版 怕寂寞的龙。","entries":[{"workId":"maidragon"},{"workId":"maidragonS"},{"workId":"maidragon03"}]},{"id":"baja","title":"巴加的工作室","jp":"バジャのスタジオ","summary":"以 KOHATA 动画工作室为舞台的短篇，巴加和伙伴把制作动画的日常变成小冒险。","note":"两部短篇按发行顺序观看即可，故事独立性较强。","entries":[{"workId":"baja"},{"workId":"baja2"}]},{"id":"eupho","title":"吹响！上低音号","jp":"響け！ユーフォニアム","summary":"北宇治高中吹奏乐部从府赛一路走向全国，久美子也在社团里经历选拔、关系与毕业。","note":"第一季 → 第二季 → 莉兹与青鸟 → 誓言的终章 → 合奏比赛 → 第三季。两部总集篇剧场版可选。","entries":[{"workId":"euphonium"},{"workId":"euphonium2"},{"workId":"liz"},{"workId":"euphoniumCF"},{"workId":"eupho05"},{"workId":"eupho06"},{"workId":"euphoniumM","optional":true,"note":"总集篇"},{"workId":"euphoniumTM","optional":true,"note":"总集篇"}]},{"id":"free","title":"Free!","jp":"Free!","summary":"岩鸢高中游泳部重组后，遥和伙伴们一边比赛，一边面对各自的选择。","note":"TV 第一季 → 第二季 → Take Your Marks → Dive to the Future → Final Stroke 前篇/后篇。High☆Speed! 是前传，其余剧场版为总集篇，均可选。","entries":[{"workId":"free"},{"workId":"freeES"},{"workId":"freeTYM"},{"workId":"freeDF"},{"workId":"freeFinal01"},{"workId":"freeFinal02"},{"workId":"highspeed","optional":true,"note":"前传"},{"workId":"freeTMy","optional":true,"note":"总集篇"},{"workId":"freeTMk","optional":true,"note":"总集篇"},{"workId":"freeRW","optional":true,"note":"总集篇"}]},{"id":"tamako","title":"玉子市场","jp":"たまこまーけっと","summary":"兔山商店街饼店女儿玉子，和同学、家人、邻居度过高中最后一年。","note":"TV → 玉子爱情故事。剧场版是故事的延续。","entries":[{"workId":"tamako"},{"workId":"tamakoMovie"}]},{"id":"kyokai","title":"境界的彼方","jp":"境界の彼方","summary":"半妖神原秋人与异界士栗山未来相遇，在妖梦与异界士的冲突中靠近彼此。","note":"TV → 剧场版 -I'LL BE HERE-。剧场版分为过去篇与未来篇。","entries":[{"workId":"kyokai"},{"workId":"kyokaiMovie"}]},{"id":"chuni","title":"中二病也要谈恋爱！","jp":"中二病でも恋がしたい！","summary":"前中二病勇太遇见现役中二病六花，被迫陪她维持“邪王真眼”的设定。","note":"第一季 → 第二季 → Take On Me。小鸟游六花·改是总集篇。","entries":[{"workId":"chuni"},{"workId":"chuni02"},{"workId":"chuniTOM"},{"workId":"chuniMovie","optional":true,"note":"总集篇"}]},{"id":"k-on","title":"轻音少女","jp":"けいおん！","summary":"轻音部五个人在音乐教室喝茶、练习，也慢慢走到毕业。","note":"TV 第一季 → 第二季 → 剧场版。剧场版发生在毕业旅行前后。","entries":[{"workId":"k-on"},{"workId":"k-on02"},{"workId":"k-onMovie"}]},{"id":"clannad","title":"CLANNAD","jp":"CLANNAD","summary":"不良少年朋也与古河渚相遇，在家庭与小镇的日常里重新理解“家人”。","note":"第一季 → AFTER STORY。AFTER STORY 是故事的真正结局。","entries":[{"workId":"clannad"},{"workId":"clannadAS"}]},{"id":"haruhi","title":"凉宫春日","jp":"涼宮ハルヒ","summary":"凉宫春日组建 SOS 团，阿虚与团员们被卷入她本人并不知道的超自然事件。","note":"2006 版 → 2009 版 → 消失。小凉宫与鹤屋为衍生短篇，可在正篇后补。","entries":[{"workId":"haruhiM"},{"workId":"haruhiM02"},{"workId":"haruhiDMovie"},{"workId":"haruhiHaruhichan","optional":true,"note":"衍生"},{"workId":"haruhiChuruyasan","optional":true,"note":"衍生"}]},{"id":"munto","title":"MUNTO","jp":"MUNTO","summary":"地上少女梦见与天上人 MUNTO 相遇，两个世界的命运因此连在一起。","note":"OVA 第一部 → OVA 第二部 → TV 重制版 → 剧场版。TV 是 OVA 的再构成。","entries":[{"workId":"munto"},{"workId":"munto02"},{"workId":"muntoTV"},{"workId":"muntoMovie"}]},{"id":"fmp","title":"全金属狂潮","jp":"フルメタル・パニック！","summary":"军事宅相良宗介进入阵代高中；校园篇与 TSR 分别走向日常闹剧和正规战斗。","note":"本档案收录校园篇与 The Second Raid。建议先看第一季，再按 校园篇 → TSR 观看。","entries":[{"workId":"fullmetalFumoffu"},{"workId":"fullmetalTSR"}]}];
+
+/* 取景地数据组（供 WORK_LOCATIONS 引用）。 */
+const UJI_SPOTS = [
+  { name: "宇治桥", area: "京都府宇治市", note: "久美子上下学走过的桥，也是剧场版海报的场景。", query: "宇治桥" },
+  { name: "宇治川河川敷", area: "京都府宇治市", note: "放学后练习与谈心的河堤，合奏比赛的回忆也在这里。", query: "宇治川 河川敷" },
+  { name: "大吉山展望台", area: "京都府宇治市", note: "久美子与丽奈夜爬吹奏的山顶，俯瞰宇治夜景。", query: "大吉山展望台" },
+  { name: "宇治神社", area: "京都府宇治市", note: "通往学校途中的神社，新作与祭典场景的原型之一。", query: "宇治神社" }
+];
+const TAMAKO_SPOTS = [
+  { name: "出町桝形商店街", area: "京都市上京区", note: "兔山商店街的原型，昭和感的拱廊与饼店氛围。", query: "出町桝形商店街" },
+  { name: "鸭川三角洲", area: "京都市左京区 · 出町柳", note: "玉子与饼藏河边说话的三角洲，跳石也在附近。", query: "鴨川デルタ" }
+];
+const KON_SPOTS = [
+  { name: "丰乡小学旧校舍", area: "滋贺县犬上郡丰乡町", note: "樱丘高中的原型校舍，现存为公开参观的巡礼地。", query: "豊郷小学校旧校舎" }
+];
+const KON_MOVIE_SPOTS = [
+  { name: "大本钟与威斯敏斯特", area: "英国伦敦", note: "毕业旅行的第一站，HTT 合影的河畔。", query: "Big Ben London" },
+  { name: "伦敦眼", area: "英国伦敦", note: "剧场版中登场的摩天轮与泰晤士河沿岸。", query: "London Eye" }
+];
+const HARUHI_SPOTS = [
+  { name: "西宫北口站", area: "兵库县西宫市", note: "SOS 团集合与出行的车站，周边街景多次出现。", query: "西宮北口駅" },
+  { name: "夙川", area: "兵库县西宫市", note: "阿虚骑车经过的河岸，樱花季的场景原型。", query: "夙川" }
+];
+const FREE_SPOTS = [
+  { name: "浦富海岸", area: "鸟取县岩美町", note: "岩鸢町海岸风景的原型，海水与防波堤的取景地。", query: "浦富海岸" },
+  { name: "岩美町街区", area: "鸟取县岩美町", note: "遥等人生活的海边小镇，车站与坂道均可巡礼。", query: "岩美町" }
+];
+const HYOUKA_SPOTS = [
+  { name: "高山市古街", area: "岐阜县高山市", note: "神山市街景的原型，千反田与折木走过的街道。", query: "高山市 古い町並" },
+  { name: "宫川沿岸", area: "岐阜县高山市", note: "宫川朝市与河岸风景，文化祭与日常场景的取景地。", query: "宮川 高山市" }
+];
+const KOE_SPOTS = [
+  { name: "大垣市街区", area: "岐阜县大垣市", note: "将也与硝子生活的小城原型，水门川与桥的场景。", query: "大垣市 水門川" }
+];
+const LUCKYSTAR_SPOTS = [
+  { name: "鹫宫神社", area: "埼玉县久喜市", note: "柊姐妹家神社的原型，幸运星巡礼的代表地点。", query: "鷲宮神社" }
+];
+
+/* 取景地：原型地整理自公开巡礼资料，非官方认定；query 用于地图搜索。 */
+const WORK_LOCATIONS = {
+  euphonium: UJI_SPOTS, euphonium2: UJI_SPOTS, euphoniumCF: UJI_SPOTS,
+  eupho05: UJI_SPOTS, eupho06: UJI_SPOTS, euphoniumM: UJI_SPOTS,
+  euphoniumTM: UJI_SPOTS, liz: UJI_SPOTS,
+  tamako: TAMAKO_SPOTS, tamakoMovie: TAMAKO_SPOTS,
+  "k-on": KON_SPOTS, "k-on02": KON_SPOTS, "k-onMovie": KON_MOVIE_SPOTS,
+  haruhiM: HARUHI_SPOTS, haruhiM02: HARUHI_SPOTS, haruhiDMovie: HARUHI_SPOTS,
+  free: FREE_SPOTS, freeES: FREE_SPOTS, freeTYM: FREE_SPOTS, freeDF: FREE_SPOTS,
+  freeFinal01: FREE_SPOTS, freeFinal02: FREE_SPOTS, highspeed: FREE_SPOTS,
+  freeTMy: FREE_SPOTS, freeTMk: FREE_SPOTS, freeRW: FREE_SPOTS,
+  hyouka: HYOUKA_SPOTS,
+  koeM: KOE_SPOTS,
+  luckystar: LUCKYSTAR_SPOTS
+};
