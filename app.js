@@ -68,10 +68,13 @@ works.forEach((work) => {
     character.workId = work.id;
   });
   work.searchBlob = normalizeText([
-    work.title, work.jp, work.year, work.typeLabel,
+    work.title, work.jp, window.WORK_TITLE_EN?.[work.id], work.year, work.typeLabel,
     work.director, work.writer, work.tags.join(" "),
     work.short, work.detail,
-    work.characters.map((character) => `${character.cn} ${character.jp}`).join(" ")
+    ...[work.short, work.detail, work.director, work.writer].flatMap((value) => [
+      window.CONTENT_TEXT_I18N?.en?.[value], window.CONTENT_TEXT_I18N?.ja?.[value]
+    ]),
+    work.characters.map((character) => `${character.cn} ${character.jp} ${window.CHARACTER_NAME_EN?.[character.cn] || ""}`).join(" ")
   ].join(" "));
 });
 
@@ -559,8 +562,9 @@ function buildCharacterAtlas() {
     entry.works.sort((a, b) => works.indexOf(a) - works.indexOf(b));
     entry.primaryWork = entry.works[0];
     entry.searchBlob = normalizeText([
-      entry.cn, entry.jp, entry.desc,
-      entry.works.map((work) => work.title).join(" ")
+      entry.cn, entry.jp, window.CHARACTER_NAME_EN?.[entry.cn], entry.desc,
+      window.CONTENT_TEXT_I18N?.en?.[entry.desc], window.CONTENT_TEXT_I18N?.ja?.[entry.desc],
+      entry.works.map((work) => `${work.title} ${work.jp} ${window.WORK_TITLE_EN?.[work.id] || ""}`).join(" ")
     ].join(" "));
   });
   characterAtlas.sort((a, b) => a.firstWorkIndex - b.firstWorkIndex || a.order - b.order);
@@ -592,7 +596,7 @@ function characterCardMarkup(character, number) {
   const img = source
     ? `<img src="${escapeXML(source)}" alt="${escapeXML(alt)}" width="400" height="500" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.__imageFallback(this)">`
     : "";
-  const jp = character.jp && character.jp !== character.cn
+  const jp = character.jp
     ? `<p class="atlas-card__jp">${escapeXML(character.jp)}</p>`
     : "";
   return `<button class="atlas-card" type="button" data-character-id="${character.id}" aria-label="查看${escapeXML(character.cn || character.jp)}的角色介绍">
@@ -1111,7 +1115,13 @@ function drawQuoteCard(character, quote, image) {
   const ctx = quoteCanvas.getContext("2d");
   const W = quoteCanvas.width;
   const H = quoteCanvas.height;
-  const serif = '"Noto Serif SC", "Songti SC", "SimSun", serif';
+  const preferences = window.SitePreferences;
+  const lang = preferences?.language || "zh";
+  const serif = lang === "ja"
+    ? '"Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif'
+    : lang === "en"
+      ? 'Georgia, "Times New Roman", serif'
+      : '"Noto Serif SC", "Songti SC", "SimSun", serif';
 
   const bg = ctx.createLinearGradient(0, 0, W, H);
   bg.addColorStop(0, "#fbf8f1");
@@ -1153,7 +1163,8 @@ function drawQuoteCard(character, quote, image) {
     ctx.fillStyle = "#465863";
     ctx.font = `500 110px ${serif}`;
     ctx.textAlign = "center";
-    ctx.fillText(Array.from(character.cn || character.jp || "京")[0], px + pw / 2, py + ph / 2);
+    const fallbackName = preferences ? preferences.localizeCharacter(character) : (character.cn || character.jp || "京");
+    ctx.fillText(Array.from(fallbackName)[0], px + pw / 2, py + ph / 2);
     ctx.textAlign = "left";
   }
   const portraitShade = ctx.createLinearGradient(0, py + ph - 170, 0, py + ph);
@@ -1171,14 +1182,14 @@ function drawQuoteCard(character, quote, image) {
   ctx.font = "500 18px 'Helvetica Neue', Arial, sans-serif";
   ctx.fillText("CHARACTER ARCHIVE / KYOTO ANIMATION", x, 128);
 
-  const name = character.cn || character.jp || "";
+  const name = preferences ? preferences.localizeCharacter(character) : (character.cn || character.jp || "");
   const nameSize = fitCanvasFont(ctx, name, 495, 64, 34, 500);
   ctx.fillStyle = "#263541";
   ctx.font = `500 ${nameSize}px ${serif}`;
   ctx.fillText(name, x, 222);
   ctx.fillStyle = "#5c6c75";
   ctx.font = `400 23px ${serif}`;
-  ctx.fillText(character.jp && character.jp !== name ? character.jp : "", x, 264);
+  ctx.fillText(lang === "zh" && character.jp ? character.jp : "", x, 264);
 
   ctx.strokeStyle = "rgba(38, 53, 65, 0.16)";
   ctx.lineWidth = 1;
@@ -1189,7 +1200,8 @@ function drawQuoteCard(character, quote, image) {
 
   const primaryWork = character.primaryWork || (character.works && character.works[0]);
   if (primaryWork) {
-    const workLine = `《${primaryWork.title}》`;
+    const workTitle = preferences ? preferences.localizeWork(primaryWork) : primaryWork.title;
+    const workLine = lang === "zh" ? `《${workTitle}》` : lang === "ja" && !workTitle.includes("『") ? `『${workTitle}』` : workTitle;
     const workSize = fitCanvasFont(ctx, workLine, 495, 23, 16, 400);
     ctx.fillStyle = "#5c6c75";
     ctx.font = `400 ${workSize}px ${serif}`;
@@ -1206,7 +1218,7 @@ function drawQuoteCard(character, quote, image) {
   ctx.font = `400 128px Georgia, "Times New Roman", serif`;
   ctx.fillText("“", 58, 786);
 
-  const displayQuote = quote || "写下你想分享的一句台词。";
+  const displayQuote = quote || (preferences ? preferences.translate("写下你想分享的一句台词。") : "写下你想分享的一句台词。");
   ctx.fillStyle = quote ? "#263541" : "rgba(70, 88, 99, 0.38)";
   ctx.font = `400 38px ${serif}`;
   const quoteLines = wrapCanvasText(ctx, displayQuote, 820);
@@ -1308,7 +1320,16 @@ async function copyQuoteText() {
   const quote = quoteInput.value.trim();
   if (!quote || !quoteCharacter) return;
   const work = quoteCharacter.primaryWork || (quoteCharacter.works && quoteCharacter.works[0]);
-  const text = `${quote}\n—— ${quoteCharacter.cn || quoteCharacter.jp}${work ? `《${work.title}》` : ""}`;
+  const preferences = window.SitePreferences;
+  const name = preferences ? preferences.localizeCharacter(quoteCharacter) : (quoteCharacter.cn || quoteCharacter.jp);
+  const workTitle = work && preferences ? preferences.localizeWork(work) : work?.title;
+  let workSuffix = "";
+  if (workTitle) {
+    if (preferences?.language === "en") workSuffix = ` — ${workTitle}`;
+    else if (preferences?.language === "ja") workSuffix = workTitle.includes("『") ? workTitle : `『${workTitle}』`;
+    else workSuffix = `《${workTitle}》`;
+  }
+  const text = `${quote}\n—— ${name}${workSuffix}`;
   let ok = false;
   try {
     await navigator.clipboard.writeText(text);
@@ -1348,7 +1369,7 @@ function openCharacterModal(characterId, trigger) {
   else characterModalImage.removeAttribute("src");
   characterModalFallback.textContent = Array.from(character.cn || character.jp || "京")[0];
   characterModalName.textContent = character.cn || character.jp;
-  characterModalJp.textContent = character.jp && character.jp !== character.cn ? character.jp : "";
+  characterModalJp.textContent = character.jp ? character.jp : "";
   const characterWorks = character.works
     .slice()
     .sort((a, b) => works.indexOf(a) - works.indexOf(b));
